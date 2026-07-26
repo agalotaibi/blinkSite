@@ -1,5 +1,7 @@
 import React, { useState, useEffect } from 'react'
 import {
+
+
   Eye,
   Camera,
   Bell,
@@ -369,6 +371,8 @@ export default function App() {
       {/* --- Hero Section --- */}
       <section className="pt-32 pb-20 px-6 max-w-7xl mx-auto text-center relative">
         <div className="space-y-6 max-w-3xl mx-auto">
+
+
           {/* Top Pill */}
           <div className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-[#1C152B] border border-[#7C3AED]/40 text-xs font-medium text-purple-300">
             <span className="w-2 h-2 rounded-full bg-[#10B981] animate-pulse" />
