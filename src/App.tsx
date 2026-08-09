@@ -24,6 +24,18 @@ import {
   Info
 } from 'lucide-react'
 
+// App Store Official URL
+const APP_STORE_URL = "https://apps.apple.com/sa/app/blink-eyes-care/id6794907449?mt=12"
+
+// --- Apple Logo SVG Component ---
+function AppleLogo({ className = "w-5 h-5" }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 170 170" fill="currentColor">
+      <path d="M150.37 130.25c-2.45 5.66-5.35 10.87-8.71 15.66-4.58 6.53-8.33 11.05-11.22 13.56-4.48 4.12-9.28 6.23-14.42 6.35-3.69 0-8.14-1.05-13.32-3.18-5.19-2.12-9.97-3.17-14.34-3.17-4.58 0-9.49 1.05-14.75 3.17-5.26 2.13-9.5 3.24-12.74 3.35-4.35.13-9.16-1.9-14.42-6.08-3.7-3.04-7.59-7.71-11.66-14.01-6.19-9.58-11.03-20.67-14.53-33.25-3.5-12.59-5.25-24.36-5.25-35.34 0-14.78 3.75-27.18 11.26-37.19 7.51-10.01 17.1-15.12 28.77-15.34 5.34 0 11.07 1.36 17.2 4.08 6.13 2.72 10.15 4.13 12.06 4.13 1.52 0 5.65-1.47 12.39-4.41 6.74-2.94 12.44-4.25 17.1-3.92 13.06.65 23.33 5.49 30.82 14.51-11.53 6.96-17.18 16.64-16.96 29.04.22 9.79 3.97 17.94 11.26 24.47 7.29 6.53 16.04 10.23 26.25 11.1-2.39 7.18-5.22 14.36-8.49 21.54zm-28.53-108.4c0 7.07-2.61 13.7-7.83 19.89-5.22 6.2-11.69 9.89-19.41 11.09-.22-.87-.33-1.85-.33-2.94 0-6.96 2.77-13.81 8.32-20.55 5.55-6.74 12.18-10.66 19.89-11.75.22 1.41.36 2.83.36 4.26z" />
+    </svg>
+  )
+}
+
 // --- Eye Logo SVG Component ---
 function EyeLogo({ className = "w-7 h-7" }: { className?: string }) {
   return (
@@ -80,7 +92,7 @@ function MacAppPreview() {
           <div className="w-3 h-3 rounded-full bg-[#FF5F56] border border-red-600/30" />
           <div className="w-3 h-3 rounded-full bg-[#FFBD2E] border border-yellow-600/30" />
           <div className="w-3 h-3 rounded-full bg-[#27C93F] border border-green-600/30" />
-          <span className="text-xs font-medium text-purple-300/40 ml-2 font-mono">Blink — macOS Menu Bar App</span>
+          <span className="text-xs font-medium text-purple-300/40 ml-2 font-mono">Blink - Eyes Care — macOS Menu Bar App</span>
         </div>
         <div className="flex items-center space-x-2">
           <span className="text-[11px] text-zinc-500">v1.4.0 (Universal)</span>
@@ -95,7 +107,7 @@ function MacAppPreview() {
             <EyeLogo className="w-12 h-12" />
             <div>
               <div className="flex items-center space-x-3">
-                <h3 className="text-xl font-bold text-white tracking-tight font-sans">Blink: Eye Care</h3>
+                <h3 className="text-xl font-bold text-white tracking-tight font-sans">Blink: Eyes Care</h3>
                 {/* Active Status Badge */}
                 <div
                   className={`inline-flex items-center space-x-1.5 px-3 py-1 rounded-full border text-xs font-medium transition-all duration-300 ${
@@ -344,7 +356,7 @@ export default function App() {
           <a href="#" className="flex items-center space-x-3 group">
             <EyeLogo className="w-8 h-8 group-hover:scale-105 transition-transform" />
             <span className="font-extrabold text-lg tracking-tight text-white font-sans">
-              Blink<span className="text-[#7C3AED] font-normal">: Eye Care</span>
+              Blink<span className="text-[#7C3AED] font-normal">: Eyes Care</span>
             </span>
           </a>
 
@@ -359,11 +371,14 @@ export default function App() {
 
           {/* CTA Download Button */}
           <a
-            href="#download"
-            className="flex items-center space-x-2 px-4 py-2 rounded-xl text-xs font-semibold text-white bg-[#7C3AED] hover:bg-[#8B5CF6] transition-all shadow-md shadow-purple-950 border border-purple-400/20"
+            href={APP_STORE_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center space-x-2 px-4 py-2 rounded-xl text-xs font-semibold text-white bg-[#7C3AED] hover:bg-[#8B5CF6] transition-all shadow-md shadow-purple-950 border border-purple-400/20 group"
           >
-            <Download className="w-3.5 h-3.5" />
-            <span>Download for macOS</span>
+            <AppleLogo className="w-3.5 h-3.5 fill-white" />
+            <span>Mac App Store</span>
+            <ExternalLink className="w-3 h-3 text-purple-200 group-hover:translate-x-0.5 transition-transform" />
           </a>
         </div>
       </nav>
@@ -374,10 +389,16 @@ export default function App() {
 
 
           {/* Top Pill */}
-          <div className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-[#1C152B] border border-[#7C3AED]/40 text-xs font-medium text-purple-300">
+          <a
+            href={APP_STORE_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-[#1C152B] border border-[#7C3AED]/50 text-xs font-medium text-purple-300 hover:border-[#7C3AED] hover:bg-[#251b3d] transition-all"
+          >
             <span className="w-2 h-2 rounded-full bg-[#10B981] animate-pulse" />
-            <span>macOS Eye Strain Prevention & Blink Monitor</span>
-          </div>
+            <span>Now Live on the Mac App Store ✦ Eye Strain & Blink Monitor</span>
+            <ExternalLink className="w-3 h-3 text-purple-400" />
+          </a>
 
           {/* Main Headline */}
           <h1 className="text-4xl sm:text-6xl font-extrabold tracking-tight text-white leading-tight">
@@ -387,22 +408,27 @@ export default function App() {
 
           {/* Subtitle */}
           <p className="text-base sm:text-lg text-zinc-400 leading-relaxed font-normal max-w-2xl mx-auto">
-            Blink monitors your eye strain in real time on macOS, gently prompting you before fatigue sets in.
+            Blink - Eyes Care monitors your screen fatigue in real time on macOS, gently prompting you before eye strain sets in.
             Featuring AI front-camera blink tracking and scheduled notch reminders — 100% on-device & offline.
           </p>
 
           {/* CTA Buttons */}
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
             <a
-              href="#download"
-              className="w-full sm:w-auto px-8 py-4 rounded-xl text-sm font-bold text-white bg-gradient-to-r from-[#7C3AED] to-[#6D28D9] hover:from-[#8B5CF6] hover:to-[#7C3AED] transition-all shadow-xl shadow-purple-950/60 border border-purple-400/30 flex items-center justify-center space-x-2 purple-btn-glow"
+              href={APP_STORE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full sm:w-auto px-7 py-3.5 rounded-2xl text-sm font-bold text-white bg-gradient-to-r from-[#7C3AED] to-[#6D28D9] hover:from-[#8B5CF6] hover:to-[#7C3AED] transition-all shadow-xl shadow-purple-950/70 border border-purple-400/30 flex items-center justify-center space-x-3 purple-btn-glow group"
             >
-              <Download className="w-4 h-4" />
-              <span>Download Free for macOS</span>
+              <AppleLogo className="w-5 h-5 fill-white group-hover:scale-110 transition-transform" />
+              <div className="text-left">
+                <div className="text-[10px] font-medium uppercase tracking-wider text-purple-200 leading-none">Download on the</div>
+                <div className="text-sm font-bold text-white leading-tight">Mac App Store</div>
+              </div>
             </a>
             <a
               href="#demo"
-              className="w-full sm:w-auto px-8 py-4 rounded-xl text-sm font-semibold text-zinc-300 bg-[#14101E] hover:bg-[#1C152B] transition-all border border-white/10 hover:border-purple-500/40 flex items-center justify-center space-x-2"
+              className="w-full sm:w-auto px-6 py-3.5 rounded-2xl text-sm font-semibold text-zinc-300 bg-[#14101E] hover:bg-[#1C152B] transition-all border border-white/10 hover:border-purple-500/40 flex items-center justify-center space-x-2"
             >
               <Sliders className="w-4 h-4 text-purple-400" />
               <span>Try Interactive App Demo</span>
@@ -413,7 +439,7 @@ export default function App() {
           <div className="flex items-center justify-center space-x-6 text-xs text-zinc-500 pt-2 font-mono">
             <span className="flex items-center space-x-1">
               <Check className="w-3.5 h-3.5 text-[#10B981]" />
-              <span>macOS 12+ (Monterey, Ventura, Sonoma, Sequoia)</span>
+              <span>macOS 26.3+ (Tahoe)</span>
             </span>
             <span className="flex items-center space-x-1">
               <Check className="w-3.5 h-3.5 text-[#10B981]" />
@@ -676,33 +702,46 @@ export default function App() {
           </div>
 
           <div className="space-y-4 max-w-2xl mx-auto">
+            <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-[#0D1F18] border border-[#10B981]/40 text-xs font-semibold text-[#10B981]">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#10B981] animate-pulse" />
+              <span>Official Mac App Store Release</span>
+            </div>
             <h2 className="text-3xl md:text-5xl font-extrabold text-white tracking-tight">
               Start Protecting Your Eyes Today
             </h2>
             <p className="text-sm md:text-base text-zinc-400 leading-relaxed">
-              Download Blink for macOS. Free forever, no registration, no ads, no telemetry.
+              Download <span className="text-white font-semibold">Blink - Eyes Care</span> on the Mac App Store. 100% free, zero ads, and total on-device privacy.
             </p>
           </div>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2">
             <a
-              href="#"
-              className="w-full sm:w-auto px-8 py-4 rounded-xl text-sm font-bold text-white bg-[#7C3AED] hover:bg-[#8B5CF6] transition-all shadow-xl shadow-purple-950 border border-purple-400/30 flex items-center justify-center space-x-2 purple-btn-glow"
+              href={APP_STORE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full sm:w-auto px-9 py-4 rounded-2xl text-sm font-bold text-white bg-gradient-to-r from-[#7C3AED] to-[#6D28D9] hover:from-[#8B5CF6] hover:to-[#7C3AED] transition-all shadow-xl shadow-purple-950/80 border border-purple-400/40 flex items-center justify-center space-x-3 purple-btn-glow group"
             >
-              <Download className="w-4 h-4" />
-              <span>Download for Apple Silicon (M1/M2/M3/M4)</span>
-            </a>
-            <a
-              href="#"
-              className="w-full sm:w-auto px-8 py-4 rounded-xl text-sm font-semibold text-zinc-300 bg-[#14101E] hover:bg-[#1C152B] transition-all border border-white/10 flex items-center justify-center space-x-2"
-            >
-              <Download className="w-4 h-4 text-zinc-400" />
-              <span>Download for Intel Mac</span>
+              <AppleLogo className="w-7 h-7 fill-white group-hover:scale-110 transition-transform" />
+              <div className="text-left">
+                <div className="text-[11px] font-medium uppercase tracking-wider text-purple-200 leading-none">Download on the</div>
+                <div className="text-lg font-bold text-white leading-tight">Mac App Store</div>
+              </div>
             </a>
           </div>
 
-          <div className="text-xs text-zinc-500">
-            Compatible with macOS 12 Monterey or later
+          <div className="flex flex-wrap items-center justify-center gap-3 text-xs text-zinc-400 pt-2 font-mono">
+            <span className="flex items-center space-x-1.5 bg-white/5 px-3.5 py-1.5 rounded-full border border-white/5">
+              <Check className="w-3.5 h-3.5 text-[#10B981]" />
+              <span>macOS 26.3 (Tahoe) or later</span>
+            </span>
+            <span className="flex items-center space-x-1.5 bg-white/5 px-3.5 py-1.5 rounded-full border border-white/5">
+              <Check className="w-3.5 h-3.5 text-[#10B981]" />
+              <span>Universal (Apple Silicon & Intel)</span>
+            </span>
+            <span className="flex items-center space-x-1.5 bg-white/5 px-3.5 py-1.5 rounded-full border border-white/5">
+              <Check className="w-3.5 h-3.5 text-[#10B981]" />
+              <span>Apple Sandboxed & Verified</span>
+            </span>
           </div>
         </div>
       </section>
@@ -712,7 +751,7 @@ export default function App() {
         <div className="flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="flex items-center space-x-3">
             <EyeLogo className="w-6 h-6" />
-            <span className="font-bold text-white">Blink: Eye Care</span>
+            <span className="font-bold text-white">Blink - Eyes Care</span>
             <span>— macOS Blink Monitor</span>
           </div>
 
@@ -720,10 +759,19 @@ export default function App() {
             <a href="#features" className="hover:text-white transition-colors">Features</a>
             <a href="#privacy" className="hover:text-white transition-colors">Privacy Policy</a>
             <a href="#faq" className="hover:text-white transition-colors">FAQ</a>
+            <a
+              href={APP_STORE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-[#A78BFA] transition-colors flex items-center space-x-1 text-purple-300 font-medium"
+            >
+              <span>Mac App Store</span>
+              <ExternalLink className="w-3 h-3" />
+            </a>
           </div>
 
           <div>
-            © {new Date().getFullYear()} Blink. All rights reserved.
+            © {new Date().getFullYear()} Blink - Eyes Care. All rights reserved.
           </div>
         </div>
       </footer>
