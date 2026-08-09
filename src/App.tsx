@@ -24,15 +24,20 @@ import {
   Info
 } from 'lucide-react'
 
+import appleLogo from './assets/appleLogo.png'
+
 // App Store Official URL
 const APP_STORE_URL = "https://apps.apple.com/sa/app/blink-eyes-care/id6794907449?mt=12"
 
-// --- Apple Logo SVG Component ---
+// --- Apple Logo Component ---
 function AppleLogo({ className = "w-5 h-5" }: { className?: string }) {
   return (
-    <svg className={className} viewBox="0 0 170 170" fill="currentColor">
-      <path d="M150.37 130.25c-2.45 5.66-5.35 10.87-8.71 15.66-4.58 6.53-8.33 11.05-11.22 13.56-4.48 4.12-9.28 6.23-14.42 6.35-3.69 0-8.14-1.05-13.32-3.18-5.19-2.12-9.97-3.17-14.34-3.17-4.58 0-9.49 1.05-14.75 3.17-5.26 2.13-9.5 3.24-12.74 3.35-4.35.13-9.16-1.9-14.42-6.08-3.7-3.04-7.59-7.71-11.66-14.01-6.19-9.58-11.03-20.67-14.53-33.25-3.5-12.59-5.25-24.36-5.25-35.34 0-14.78 3.75-27.18 11.26-37.19 7.51-10.01 17.1-15.12 28.77-15.34 5.34 0 11.07 1.36 17.2 4.08 6.13 2.72 10.15 4.13 12.06 4.13 1.52 0 5.65-1.47 12.39-4.41 6.74-2.94 12.44-4.25 17.1-3.92 13.06.65 23.33 5.49 30.82 14.51-11.53 6.96-17.18 16.64-16.96 29.04.22 9.79 3.97 17.94 11.26 24.47 7.29 6.53 16.04 10.23 26.25 11.1-2.39 7.18-5.22 14.36-8.49 21.54zm-28.53-108.4c0 7.07-2.61 13.7-7.83 19.89-5.22 6.2-11.69 9.89-19.41 11.09-.22-.87-.33-1.85-.33-2.94 0-6.96 2.77-13.81 8.32-20.55 5.55-6.74 12.18-10.66 19.89-11.75.22 1.41.36 2.83.36 4.26z" />
-    </svg>
+    <img
+      src={appleLogo}
+      alt="Apple"
+      className={`object-contain inline-block select-none ${className}`}
+      draggable={false}
+    />
   )
 }
 
@@ -376,7 +381,7 @@ export default function App() {
             rel="noopener noreferrer"
             className="flex items-center space-x-2 px-4 py-2 rounded-xl text-xs font-semibold text-white bg-[#7C3AED] hover:bg-[#8B5CF6] transition-all shadow-md shadow-purple-950 border border-purple-400/20 group"
           >
-            <AppleLogo className="w-3.5 h-3.5 fill-white" />
+            <AppleLogo className="w-3.5 h-3.5" />
             <span>Mac App Store</span>
             <ExternalLink className="w-3 h-3 text-purple-200 group-hover:translate-x-0.5 transition-transform" />
           </a>
@@ -420,7 +425,7 @@ export default function App() {
               rel="noopener noreferrer"
               className="w-full sm:w-auto px-7 py-3.5 rounded-2xl text-sm font-bold text-white bg-gradient-to-r from-[#7C3AED] to-[#6D28D9] hover:from-[#8B5CF6] hover:to-[#7C3AED] transition-all shadow-xl shadow-purple-950/70 border border-purple-400/30 flex items-center justify-center space-x-3 purple-btn-glow group"
             >
-              <AppleLogo className="w-5 h-5 fill-white group-hover:scale-110 transition-transform" />
+              <AppleLogo className="w-5 h-5 group-hover:scale-110 transition-transform" />
               <div className="text-left">
                 <div className="text-[10px] font-medium uppercase tracking-wider text-purple-200 leading-none">Download on the</div>
                 <div className="text-sm font-bold text-white leading-tight">Mac App Store</div>
@@ -721,7 +726,7 @@ export default function App() {
               rel="noopener noreferrer"
               className="w-full sm:w-auto px-9 py-4 rounded-2xl text-sm font-bold text-white bg-gradient-to-r from-[#7C3AED] to-[#6D28D9] hover:from-[#8B5CF6] hover:to-[#7C3AED] transition-all shadow-xl shadow-purple-950/80 border border-purple-400/40 flex items-center justify-center space-x-3 purple-btn-glow group"
             >
-              <AppleLogo className="w-7 h-7 fill-white group-hover:scale-110 transition-transform" />
+              <AppleLogo className="w-7 h-7 group-hover:scale-110 transition-transform" />
               <div className="text-left">
                 <div className="text-[11px] font-medium uppercase tracking-wider text-purple-200 leading-none">Download on the</div>
                 <div className="text-lg font-bold text-white leading-tight">Mac App Store</div>
